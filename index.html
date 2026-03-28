@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Nutrition App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+        }
+        .user-info span {
+            margin-right: 15px;
+        }
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Nutrition App</h1>
+    <p>Track your diet. Stay healthy.</p>
+    <div class="user-info" id="userInfo"></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Meal Tracker</h3>
+        <p>Log your daily meals</p>
+        <a href="pages/dashboard.html" class="btn">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>BMI Calculator</h3>
+        <p>Check your body status</p>
+        <a href="pages/bmi.html" class="btn">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>Diet Plan</h3>
+        <p>Get recommendations</p>
+        <a href="pages/diet.html" class="btn">Open</a>
+    </div>
+
+    <div class="card">
+        <h3>Workout Plans</h3>
+        <p>Build fitness and strength</p>
+        <a href="pages/workout.html" class="btn">Open</a>
+    </div>
+
+<script src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script>
+    // Check authentication
+    window.addEventListener('DOMContentLoaded', function() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            window.location.href = 'auth.html';
+        } else {
+            // Display user info with time-based greeting
+            const userInfoDiv = document.getElementById('userInfo');
+            const greeting = getGreeting();
+            userInfoDiv.innerHTML = `
+                <span>${greeting}, ${currentUser.name}!</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            `;
+        }
+    });
+</script>
+</body>
+</html>

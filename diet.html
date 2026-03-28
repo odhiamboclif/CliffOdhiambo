@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Nutrition App - Diet Plan</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+        }
+        .user-info span {
+            margin-right: 15px;
+        }
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+        .advice-box {
+            background: #e8f5e9;
+            border-left: 4px solid green;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .recommendation {
+            background: #fff3e0;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            text-align: left;
+            border-left: 4px solid orange;
+        }
+        .diet-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        select, input[type="radio"] {
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option-group {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .option-group label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .macro-chart {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .macro-bar {
+            flex: 1;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+        }
+        .protein { background: #ff6b6b; }
+        .carbs { background: #4ecdc4; }
+        .fats { background: #ffe66d; color: #333; }
+        .food-list {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: left;
+        }
+        .food-list ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .food-list li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Smart Nutrition App</h1>
+    <p>Comprehensive Diet Planning</p>
+    <div class="user-info" id="userInfo"></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Customize Your Diet Plan</h3>
+        
+        <div class="option-group">
+            <label><strong>Select Dietary Preference:</strong></label>
+            <select id="dietaryPreference" onchange="updateDietPlan()">
+                <option value="omnivore">Omnivore (All Foods)</option>
+                <option value="vegetarian">Vegetarian (No Meat)</option>
+                <option value="vegan">Vegan (No Animal Products)</option>
+                <option value="keto">Keto (Low Carb)</option>
+                <option value="mediterranean">Mediterranean</option>
+                <option value="lowfat">Low-Fat</option>
+            </select>
+        </div>
+
+        <div class="option-group">
+            <label><strong>Activity Level:</strong></label>
+            <label><input type="radio" name="activityLevel" value="sedentary" onchange="updateDietPlan()"> Sedentary (Little/No Exercise)</label>
+            <label><input type="radio" name="activityLevel" value="light" onchange="updateDietPlan()"> Light (1-3 Days/Week)</label>
+            <label><input type="radio" name="activityLevel" value="moderate" onchange="updateDietPlan()"> Moderate (3-5 Days/Week)</label>
+            <label><input type="radio" name="activityLevel" value="active" onchange="updateDietPlan()"> Active (6-7 Days/Week)</label>
+        </div>
+
+        <div class="option-group">
+            <label><strong>Goal:</strong></label>
+            <label><input type="radio" name="goal" value="weightloss" onchange="updateDietPlan()"> Weight Loss</label>
+            <label><input type="radio" name="goal" value="maintenance" onchange="updateDietPlan()"> Maintenance</label>
+            <label><input type="radio" name="goal" value="musclegain" onchange="updateDietPlan()"> Muscle Gain</label>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Your Health Status</h3>
+        <div id="healthStatus">
+            <p>No data yet. Complete your BMI calculation first.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 id="dietTitle">Personalized Diet Plan</h3>
+        <div id="macroNutrients"></div>
+        <div id="dietPlan">
+            <p>Select your preferences above to get a customized diet plan.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>General Nutrition Tips</h3>
+        <div class="recommendation">
+            <strong>Balanced Diet:</strong> Include proteins, carbohydrates, fats, vitamins, and minerals in your meals.
+        </div>
+        <div class="recommendation">
+            <strong>Hydration:</strong> Drink at least 8-10 glasses of water daily (2-3 liters).
+        </div>
+        <div class="recommendation">
+            <strong>Portion Control:</strong> Use smaller plates and eat slowly to avoid overeating.
+        </div>
+        <div class="recommendation">
+            <strong>Exercise:</strong> Combine cardio (150 min/week) with strength training (2-3 days/week).
+        </div>
+        <div class="recommendation">
+            <strong>Sleep:</strong> Aim for 7-9 hours of quality sleep nightly for recovery and metabolism.
+        </div>
+        <div class="recommendation">
+            <strong>Meal Timing:</strong> Eat every 3-4 hours to maintain stable energy and metabolism.
+        </div>
+    </div>
+
+    <a href="../index.html" class="btn">Back Home</a>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/diet.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            window.location.href = '../auth.html';
+        } else {
+            const userInfoDiv = document.getElementById('userInfo');
+            const greeting = getGreeting();
+            userInfoDiv.innerHTML = `
+                <span>${greeting}, ${currentUser.name}!</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            `;
+            
+            // Set default activity level and goal
+            if (!document.querySelector('input[name="activityLevel"]:checked')) {
+                document.querySelector('input[name="activityLevel"][value="moderate"]').checked = true;
+            }
+            if (!document.querySelector('input[name="goal"]:checked')) {
+                document.querySelector('input[name="goal"][value="maintenance"]').checked = true;
+            }
+            
+            // Display health status and update diet plan
+            if (currentUser.bmi) {
+                const healthDiv = document.getElementById('healthStatus');
+                healthDiv.innerHTML = `
+                    <div class="advice-box">
+                        <strong>Your BMI:</strong> ${currentUser.bmi}<br>
+                        <strong>Status:</strong> ${currentUser.bmiStatus}<br>
+                        <strong>Total Meals Logged:</strong> ${currentUser.meals ? currentUser.meals.length : 0}
+                    </div>
+                `;
+            }
+            
+            // Initial diet plan update
+            updateDietPlan();
+        }
+    });
+</script>
+
+</body>
+</html>
+            
+            // Display health status if available
+            if (currentUser.bmi) {
+                const healthDiv = document.getElementById('healthStatus');
+                healthDiv.innerHTML = `
+                    <div class="advice-box">
+                        <strong>Your BMI:</strong> ${currentUser.bmi}<br>
+                        <strong>Status:</strong> ${currentUser.bmiStatus}<br>
+                        <strong>Total Meals Logged:</strong> ${currentUser.meals ? currentUser.meals.length : 0}
+                    </div>
+                `;
+                
+                // Show personalized diet plan
+                const dietDiv = document.getElementById('dietPlan');
+                let dietAdvice = '';
+                
+                if (currentUser.bmiStatus === 'Underweight') {
+                    dietAdvice = `
+                        <div class="advice-box">
+                            <strong>Your Goal:</strong> Weight Gain<br><br>
+                            <strong>Recommended Foods:</strong><br>
+                            - Nuts and seeds (almonds, peanuts)<br>
+                            - Whole milk and dairy products<br>
+                            - Avocados and olive oil<br>
+                            - Lean meats and fish<br>
+                            - Complex carbohydrates (brown rice, oats)<br><br>
+                            <strong>Calorie Target:</strong> Increase daily intake by 300-500 calories.
+                        </div>
+                    `;
+                } else if (currentUser.bmiStatus === 'Normal weight') {
+                    dietAdvice = `
+                        <div class="advice-box">
+                            <strong>Your Goal:</strong> Maintain Health<br><br>
+                            <strong>Recommended Foods:</strong><br>
+                            - Fresh fruits and vegetables<br>
+                            - Lean proteins (chicken, fish, beans)<br>
+                            - Whole grains<br>
+                            - Low-fat dairy<br>
+                            - Healthy fats (avocado, nuts)<br><br>
+                            <strong>Focus:</strong> Balanced nutrition and regular exercise.
+                        </div>
+                    `;
+                } else if (currentUser.bmiStatus === 'Overweight') {
+                    dietAdvice = `
+                        <div class="advice-box">
+                            <strong>Your Goal:</strong> Weight Loss<br><br>
+                            <strong>Recommended Foods:</strong><br>
+                            - Vegetables and leafy greens<br>
+                            - Lean proteins (skinless chicken, fish)<br>
+                            - Whole grains in moderation<br>
+                            - Low-sugar fruits<br>
+                            - Avoid processed foods and sugary drinks<br><br>
+                            <strong>Calorie Target:</strong> Reduce by 300-500 calories daily. Target 60 minutes exercise.
+                        </div>
+                    `;
+                } else {
+                    dietAdvice = `
+                        <div class="advice-box">
+                            <strong>Your Goal:</strong> Significant Weight Loss<br><br>
+                            <strong>Recommended Foods:</strong><br>
+                            - High-protein foods<br>
+                            - Non-starchy vegetables<br>
+                            - Whole grains in limited quantities<br>
+                            - Minimize sugar and processed foods<br><br>
+                            <strong>Action Required:</strong><br>
+                            - Consult a nutrition specialist<br>
+                            - Consider medical supervision<br>
+                            - Aim for 1-1.5 kg weight loss per week<br>
+                            - Exercise 60-90 minutes daily
+                        </div>
+                    `;
+                }
+                
+                dietDiv.innerHTML = dietAdvice;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

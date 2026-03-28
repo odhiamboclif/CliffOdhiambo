@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Workout Plans</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+        }
+        .user-info span {
+            margin-right: 15px;
+        }
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+        .option-group {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .option-group label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        select {
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="radio"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+        .workout-card {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid green;
+        }
+        .exercise-item {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid orange;
+        }
+        .exercise-item strong {
+            color: green;
+        }
+        .tips-box {
+            background: #e8f5e9;
+            border-left: 4px solid green;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid orange;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Fitness & Workout Plans</h1>
+    <p>Build strength, improve health, achieve your goals</p>
+    <div class="user-info" id="userInfo"></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Customize Your Workout Plan</h3>
+        
+        <div class="option-group">
+            <label><strong>Fitness Level:</strong></label>
+            <label><input type="radio" name="fitnessLevel" value="beginner" onchange="updateWorkoutPlan()"> Beginner (New to exercise)</label>
+            <label><input type="radio" name="fitnessLevel" value="intermediate" onchange="updateWorkoutPlan()"> Intermediate (Training 1-2 years)</label>
+            <label><input type="radio" name="fitnessLevel" value="advanced" onchange="updateWorkoutPlan()"> Advanced (Training 3+ years)</label>
+        </div>
+
+        <div class="option-group">
+            <label><strong>Fitness Goal:</strong></label>
+            <label><input type="radio" name="fitnessGoal" value="weightloss" onchange="updateWorkoutPlan()"> Weight Loss</label>
+            <label><input type="radio" name="fitnessGoal" value="musclegain" onchange="updateWorkoutPlan()"> Muscle Gain</label>
+            <label><input type="radio" name="fitnessGoal" value="endurance" onchange="updateWorkoutPlan()"> Endurance</label>
+            <label><input type="radio" name="fitnessGoal" value="strength" onchange="updateWorkoutPlan()"> Strength</label>
+        </div>
+
+        <div class="option-group">
+            <label><strong>Days Available Per Week:</strong></label>
+            <select id="daysPerWeek" onchange="updateWorkoutPlan()">
+                <option value="3">3 Days</option>
+                <option value="4">4 Days</option>
+                <option value="5">5 Days</option>
+                <option value="6">6 Days</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 id="workoutTitle">Your Personalized Workout Plan</h3>
+        <div id="workoutPlan">
+            <p>Select your preferences above to get a customized workout plan.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>General Fitness Guidelines</h3>
+        <div class="tips-box">
+            <strong>Weekly Exercise Targets:</strong><br>
+            - Cardio: 150 minutes of moderate or 75 minutes of vigorous activity<br>
+            - Strength Training: 2-3 sessions per week<br>
+            - Flexibility: Daily stretching or 3x per week yoga
+        </div>
+        <div class="tips-box">
+            <strong>Warm-up Before Exercise:</strong><br>
+            - 5-10 minutes of light cardio (walking, jogging)<br>
+            - Dynamic stretches for target muscles<br>
+            - Gradually increase intensity
+        </div>
+        <div class="tips-box">
+            <strong>Cool-down After Exercise:</strong><br>
+            - 5-10 minutes of light activity<br>
+            - Static stretching for 20-30 seconds per muscle<br>
+            - Focus on areas that are sore or tight
+        </div>
+        <div class="warning-box">
+            <strong>Important Safety Tips:</strong><br>
+            - Stay hydrated throughout your workout<br>
+            - Rest 48 hours between intense muscle group workouts<br>
+            - Stop if you experience sharp pain<br>
+            - Consult a doctor before starting a new program<br>
+            - Use proper form over heavy weight
+        </div>
+    </div>
+
+    <a href="../index.html" class="btn">Back Home</a>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/workout.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            window.location.href = '../auth.html';
+        } else {
+            const userInfoDiv = document.getElementById('userInfo');
+            const greeting = getGreeting();
+            userInfoDiv.innerHTML = `
+                <span>${greeting}, ${currentUser.name}!</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            `;
+            
+            // Set default values
+            if (!document.querySelector('input[name="fitnessLevel"]:checked')) {
+                document.querySelector('input[name="fitnessLevel"][value="beginner"]').checked = true;
+            }
+            if (!document.querySelector('input[name="fitnessGoal"]:checked')) {
+                document.querySelector('input[name="fitnessGoal"][value="weightloss"]').checked = true;
+            }
+            document.getElementById('daysPerWeek').value = '4';
+            
+            // Initial workout plan update
+            updateWorkoutPlan();
+        }
+    });
+</script>
+
+</body>
+</html>

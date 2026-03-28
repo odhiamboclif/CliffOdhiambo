@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+        }
+        .user-info span {
+            margin-right: 15px;
+        }
+        .logout-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .logout-btn:hover {
+            background: #ff5252;
+        }
+        input[type="number"] {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            width: 80%;
+        }
+        button[onclick="calculateBMI()"] {
+            padding: 8px 15px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button[onclick="calculateBMI()"]:hover {
+            background: darkgreen;
+        }
+        #result {
+            white-space: pre-line;
+            text-align: left;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>BMI Calculator</h2>
+    <div class="user-info" id="userInfo"></div>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <input type="number" id="weight" placeholder="Weight (kg)" step="0.1">
+        <input type="number" id="height" placeholder="Height (m)" step="0.01">
+        <button onclick="calculateBMI()">Calculate BMI</button>
+    </div>
+
+    <div class="card">
+        <h3 id="result">Your result will appear here</h3>
+    </div>
+
+    <a href="../index.html" class="btn">Back Home</a>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/script.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        const currentUser = getCurrentUser();
+        if (!currentUser) {
+            window.location.href = '../auth.html';
+        } else {
+            const userInfoDiv = document.getElementById('userInfo');
+            const greeting = getGreeting();
+            userInfoDiv.innerHTML = `
+                <span>${greeting}, ${currentUser.name}!</span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            `;
+        }
+    });
+    
+    // Override calculateBMI to save to user's account
+    const originalCalculateBMI = calculateBMI;
+    calculateBMI = function() {
+        originalCalculateBMI();
+        const currentUser = getCurrentUser();
+        if (currentUser) {
+            const weight = parseFloat(document.getElementById("weight").value);
+            const height = parseFloat(document.getElementById("height").value);
+            if (!isNaN(weight) && !isNaN(height) && weight > 0 && height > 0) {
+                let bmi = weight / (height * height);
+                let status = "";
+                if (bmi < 18.5) {
+                    status = "Underweight";
+                } else if (bmi < 25) {
+                    status = "Normal weight";
+                } else if (bmi < 30) {
+                    status = "Overweight";
+                } else {
+                    status = "Obese";
+                }
+                updateCurrentUser({ 
+                    bmi: bmi.toFixed(2), 
+                    bmiStatus: status,
+                    bmiDate: new Date().toISOString()
+                });
+            }
+        }
+    };
+</script>
+
+</body>
+</html>
